@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn Thi Dược Hiệu - Lê Chí Thanh</title>
+    <style>
+        :root {
+            --blue: #0056b3;
+            --yellow: #ffcc00;
+            --white: #ffffff;
+            --light-blue: #e3f2fd;
+            --dark: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            color: var(--dark);
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--blue);
+            color: var(--white);
+            padding: 30px 10px;
+            text-align: center;
+            border-bottom: 6px solid var(--yellow);
+        }
+        header h1 { margin: 0; font-size: 2.5em; text-transform: uppercase; }
+        header p { margin: 5px 0 0; font-size: 1.1em; color: var(--yellow); font-weight: bold; }
+
+        /* NAVIGATION */
+        nav {
+            background: var(--white);
+            display: flex;
+            justify-content: center;
+            padding: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        nav button {
+            background: none;
+            border: none;
+            padding: 12px 20px;
+            margin: 0 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--blue);
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        nav button:hover, nav button.active {
+            background-color: var(--yellow);
+            color: #000;
+        }
+
+        /* CONTENT CONTAINER */
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            min-height: 600px;
+        }
+
+        .section { display: none; }
+        .active-section { display: block; animation: fadeIn 0.5s; }
+        @keyframes fadeIn { from {opacity: 0;} to {opacity: 1;} }
+
+        /* MINDMAP DƯỢC */
+        .mindmap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .node-root {
+            background: var(--blue);
+            color: white;
+            padding: 20px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            border: 4px solid var(--yellow);
+            margin-bottom: 40px;
+        }
+        .branches {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            width: 100%;
+        }
+        .branch-box {
+            background: var(--light-blue);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid var(--blue);
+        }
+        .branch-box h3 { margin-top: 0; color: var(--blue); border-bottom: 1px solid #ccc; }
+
+        /* TRẮC NGHIỆM */
+        .quiz-ui { border: 2px solid var(--light-blue); padding: 25px; border-radius: 12px; }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--yellow);
+        }
+        .timer { color: red; font-size: 1.2em; }
+        .opt-btn {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            text-align: left;
+            border: 2px solid #eee;
+            background: #fff;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .opt-btn:hover { background: #fffde7; }
+        .opt-btn.selected { background: var(--yellow); border-color: orange; font-weight: bold; }
+
+        /* KHO CÂU HỎI */
+        .bank-item { padding: 15px; border-bottom: 1px solid #eee; }
+        .bank-item:last-child { border-bottom: none; }
+        .ans-text { color: green; font-weight: bold; margin-top: 5px; }
+        .subject-tag {
+            font-size: 0.8em;
+            background: var(--blue);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        /* BUTTONS */
+        .btn-action {
+            background: var(--blue);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-action:hover { opacity: 0.9; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Ôn Thi Dược Hiệu</h1>
+    <p>Lê Chí Thanh</p>
+</header>
+
+<nav>
+    <button onclick="nav('home')" id="btn-home" class="active">Trang Chủ</button>
+    <button onclick="nav('map')">Bản Đồ Ngành Dược</button>
+    <button onclick="nav('quiz')">Trắc Nghiệm Ôn Tập</button>
+    <button onclick="nav('bank')">Kho Câu Hỏi - Đáp Án</button>
+</nav>
+
+<div class="container">
+    <div id="home" class="section active-section">
+        <h2 style="color: var(--blue);">Xin chào Lê Chí Thanh!</h2>
+        <p>Chào mừng bạn đến với hệ thống ôn thi dành riêng cho sinh viên ngành Dược. Hệ thống này giúp bạn nắm vững kiến thức từ các file bài giảng quan trọng nhất.</p>
+        <div style="text-align: center; margin-top: 40px;">
+            <img src="https://img.freepik.com/free-vector/pharmacist-checking-medicine-inventory_23-2148168233.jpg" width="350">
+            <p><i>"Hãy học tập như thể bạn sẽ sống mãi mãi."</i></p>
+        </div>
+    </div>
+
+    <div id="map" class="section">
+        <h2 style="text-align:center">Sơ đồ Tư duy Ngành Dược</h2>
+        <div class="mindmap">
+            <div class="node-root">CỬ NHÂN DƯỢC KHOA</div>
+            <div class="branches">
+                <div class="branch-box">
+                    <h3>Khối Lâm Sàng</h3>
+                    <ul>
+                        <li>Dược sĩ Bệnh viện</li>
+                        <li>Dược sĩ Nhà thuốc</li>
+                        <li>Tư vấn sử dụng thuốc</li>
+                    </ul>
+                </div>
+                <div class="branch-box">
+                    <h3>Khối Sản Xuất</h3>
+                    <ul>
+                        <li>Vận hành nhà máy GMP</li>
+                        <li>Nghiên cứu & Phát triển (R&D)</li>
+                        <li>Kiểm soát chất lượng (QC/QA)</li>
+                    </ul>
+                </div>
+                <div class="branch-box">
+                    <h3>Khối Kinh Doanh</h3>
+                    <ul>
+                        <li>Trình dược viên (ETC/OTC)</li>
+                        <li>Marketing Dược phẩm</li>
+                        <li>Chuỗi cung ứng thuốc</li>
+                    </ul>
+                </div>
+                <div class="branch-box">
+                    <h3>Khối Pháp Chế</h3>
+                    <ul>
+                        <li>Sở Y tế/Cục Quản lý Dược</li>
+                        <li>Đăng ký thuốc</li>
+                        <li>Kiểm nghiệm dược phẩm</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="quiz" class="section">
+        <div id="quiz-start" style="text-align: center; padding: 50px;">
+            <h3>Bài kiểm tra tổng hợp</h3>
+            <p>Số câu hỏi: 25 | Thời gian: 30 phút</p>
+            <button class="btn-action" onclick="startQuiz()">BẮT ĐẦU LÀM BÀI</button>
+        </div>
+
+        <div id="quiz-content" style="display: none;">
+            <div class="quiz-ui">
+                <div class="quiz-header">
+                    <div>Câu hỏi: <span id="q-number">1</span>/25</div>
+                    <div class="timer" id="timer">30:00</div>
+                </div>
+                <div id="q-container"></div>
+                <div style="display:flex; justify-content: space-between; margin-top: 20px;">
+                    <button class="btn-action" id="prev-btn" style="background:#666" onclick="changeQ(-1)">Quay lại</button>
+                    <button class="btn-action" id="next-btn" onclick="changeQ(1)">Câu tiếp</button>
+                    <button class="btn-action" id="submit-btn" style="background:green; display:none" onclick="finishQuiz()">Nộp bài</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="quiz-result" style="display: none; text-align: center; padding: 30px;">
+            <h2 id="score-display"></h2>
+            <div id="advice-display" style="background: var(--light-blue); padding: 20px; border-radius: 10px; margin: 20px 0;"></div>
+            <button class="btn-action" onclick="startQuiz()">Làm lại đề mới</button>
+        </div>
+    </div>
+
+    <div id="bank" class="section">
+        <h2 style="color: var(--blue);">Kho Câu Hỏi & Đáp Án (50 Câu)</h2>
+        <div id="bank-list"></div>
+    </div>
+</div>
+
+<script>
+    // PHẦN 2: DỮ LIỆU 50 CÂU HỎI TRÍCH XUẤT TỪ 3 FILE
+    const data = [
+        // CAO TUỔI (18 câu)
+        { s: "Cao tuổi", q: "Theo Tổ chức Y tế thế giới người cao tuổi là người từ bao nhiêu tuổi?", o: ["75-90", "60-74", "65-75", "80-95"], c: 1 },
+        { s: "Cao tuổi", q: "Người già sống lâu là người có độ tuổi từ bao nhiêu?", o: [">70", ">80", ">90", ">100"], c: 2 },
+        { s: "Cao tuổi", q: "Hiện nay ở Việt Nam người cao tuổi là người từ bao nhiêu tuổi?", o: ["60", "65", "70", "75"], c: 0 },
+        { s: "Cao tuổi", q: "Người cao tuổi Việt Nam được hưởng chính sách an sinh xã hội từ bao nhiêu tuổi?", o: ["70", "75", "80", "85"], c: 2 },
+        { s: "Cao tuổi", q: "Ngày quốc tế người cao tuổi là ngày nào?", o: ["1/10", "20/10", "1/12", "27/2"], c: 0 },
+        { s: "Cao tuổi", q: "Dùng thuốc Digoxin cho người già điều trị suy tim có thể gây tác dụng phụ gì?", o: ["Tụt huyết áp", "Giảm thèm ăn trầm trọng", "Mạch nhanh", "Ngứa"], c: 1 },
+        { s: "Cao tuổi", q: "Tỷ lệ chất đạm cần có trong thực phẩm cho người cao tuổi là bao nhiêu?", o: ["15%", "20%", "25%", "30%"], c: 0 },
+        { s: "Cao tuổi", q: "Người cao tuổi không nên tập luyện vào sáng sớm do?", o: ["Thân nhiệt giảm", "Huyết áp tăng lúc 4-6 giờ", "Tuyến thượng thận giảm hormon", "Dễ bị béo phì"], c: 1 },
+        { s: "Cao tuổi", q: "Ở người già, thuốc được hấp thu tốt hơn ở môi trường nào?", o: ["Acid", "Kiềm", "Trung tính", "Cả A và B"], c: 1 },
+        { s: "Cao tuổi", q: "Lượng nước trung bình cần cung cấp cho người cao tuổi mỗi ngày?", o: ["1 lít", "1.5 - 2 lít", "3 lít", "Càng nhiều càng tốt"], c: 1 },
+        { s: "Cao tuổi", q: "Đặc tính của quá trình lão hóa là gì?", o: ["Đồng tốc", "Không đồng tốc", "Chỉ xảy ra ở não", "Giống nhau ở mọi người"], c: 1 },
+        { s: "Cao tuổi", q: "Triệu chứng trầm cảm ở người cao tuổi thường bị nhầm với?", o: ["Lão suy", "Tăng huyết áp", "Tiểu đường", "Đau khớp"], c: 0 },
+        { s: "Cao tuổi", q: "Vitamin nào quan trọng nhất để chống lão hóa?", o: ["Vitamin B1", "Vitamin C, E", "Vitamin D", "Vitamin K"], c: 1 },
+        { s: "Cao tuổi", q: "Mất ngủ ở người già thường do nguyên nhân nào?", o: ["Ban ngày ngủ nhiều", "Bệnh lý và thuốc", "Chế độ sinh hoạt", "Tất cả đều đúng"], c: 3 },
+        { s: "Cao tuổi", q: "Táo bón ở người già chủ yếu do thiếu chất gì?", o: ["Đạm", "Chất xơ", "Chất béo", "Đường"], c: 1 },
+        { s: "Cao tuổi", q: "Người cao tuổi Việt Nam thường sinh sống tập trung ở đâu?", o: ["Thành phố", "Nông thôn", "Vùng núi", "Thị trấn"], c: 1 },
+        { s: "Cao tuổi", q: "Sự thay đổi tâm lý thường gặp ở người già là?", o: ["Hay quên, khó tính", "Vui vẻ hơn", "Năng động hơn", "Không thay đổi"], c: 0 },
+        { s: "Cao tuổi", q: "Khám sức khỏe định kỳ cho người già nên thực hiện mấy lần/năm?", o: ["1 lần", "2 lần", "3 lần", "4 lần"], c: 1 },
+
+        // NGHIÊN CỨU KHOA HỌC (16 câu)
+        { s: "NCKH", q: "Mục tiêu chính của thử nghiệm lâm sàng là?", o: ["Khảo sát cộng đồng", "Đánh giá hiệu quả và độ an toàn của thuốc", "Giáo dục bệnh nhân", "Thử nghiệm trên chuột"], c: 1 },
+        { s: "NCKH", q: "Khái niệm đúng nhất về Nghiên cứu khoa học?", o: ["Kinh nghiệm cá nhân", "Hệ thống tri thức về thế giới khách quan", "Sự suy đoán", "Thông tin truyền miệng"], c: 1 },
+        { s: "NCKH", q: "Tính khả thi trong nghiên cứu là gì?", o: ["Kết quả áp dụng được", "Đủ nguồn lực để thực hiện", "Tính cấp thiết", "Sự đồng thuận"], c: 1 },
+        { s: "NCKH", q: "Đạo đức nghiên cứu (Ethics) quan trọng nhất ở giai đoạn nào?", o: ["Lúc bắt đầu", "Lúc thu thập dữ liệu", "Lúc công bố", "Xuyên suốt quá trình"], c: 3 },
+        { s: "NCKH", q: "Đạo văn (Plagiarism) trong nghiên cứu là gì?", o: ["Sử dụng ý tưởng người khác không trích dẫn", "Viết sai chính tả", "Kết quả sai", "Dịch tài liệu"], c: 0 },
+        { s: "NCKH", q: "Biến độc lập trong nghiên cứu là biến?", o: ["Chịu tác động", "Gây ra sự thay đổi", "Biến ngẫu nhiên", "Biến hằng số"], c: 1 },
+        { s: "NCKH", q: "Phương pháp chọn mẫu ngẫu nhiên đơn giúp?", o: ["Chọn người quen", "Đảm bảo mọi đối tượng có cơ hội ngang nhau", "Chọn người khỏe mạnh", "Tiết kiệm tiền"], c: 1 },
+        { s: "NCKH", q: "Cấu trúc một đề cương nghiên cứu thường bắt đầu bằng?", o: ["Kết quả", "Đặt vấn đề", "Phương pháp", "Bàn luận"], c: 1 },
+        { s: "NCKH", q: "Thử nghiệm lâm sàng pha 1 thực hiện trên đối tượng nào?", o: ["Bệnh nhân nặng", "Người tình nguyện khỏe mạnh", "Trẻ em", "Động vật"], c: 1 },
+        { s: "NCKH", q: "Nghiên cứu mô tả dùng để làm gì?", o: ["Tìm nguyên nhân", "Mô tả thực trạng", "Can thiệp điều trị", "Dự báo tương lai"], c: 1 },
+        { s: "NCKH", q: "Nguồn tài liệu tham khảo đáng tin cậy nhất là?", o: ["Báo mạng", "Tạp chí khoa học có bình duyệt", "Facebook", "Sách giáo khoa cũ"], c: 1 },
+        { s: "NCKH", q: "Cỡ mẫu trong nghiên cứu phụ thuộc vào?", o: ["Sở thích", "Độ tin cậy và sai số cho phép", "Thời gian rảnh", "Số lượng sinh viên"], c: 1 },
+        { s: "NCKH", q: "GCP (Good Clinical Practice) là tiêu chuẩn cho?", o: ["Sản xuất thuốc", "Thực hành tốt thử thuốc lâm sàng", "Kiểm nghiệm thuốc", "Bán lẻ thuốc"], c: 1 },
+        { s: "NCKH", q: "Trong nghiên cứu y học, sự đồng ý tham gia của đối tượng phải?", o: ["Ép buộc", "Bằng văn bản tự nguyện", "Qua điện thoại", "Không cần hỏi"], c: 1 },
+        { s: "NCKH", q: "Câu hỏi nghiên cứu tốt cần đạt tiêu chí FINER, chữ F là?", o: ["Fast (Nhanh)", "Feasible (Khả thi)", "Famous (Nổi tiếng)", "Final"], c: 1 },
+        { s: "NCKH", q: "Biến định tính là biến dùng để?", o: ["Đo lường số lượng", "Phân loại tính chất", "Tính trung bình cộng", "Tính độ lệch chuẩn"], c: 1 },
+
+        // CỘNG ĐỒNG (16 câu)
+        { s: "Cộng đồng", q: "Bước đầu tiên trong quá trình thay đổi hành vi sức khỏe là?", o: ["Chưa quan tâm", "Quan tâm", "Chuẩn bị", "Duy trì"], c: 0 },
+        { s: "Cộng đồng", q: "Tiêm chủng mở rộng thuộc cấp dự phòng nào?", o: ["Cấp 1", "Cấp 2", "Cấp 3", "Cấp 4"], c: 0 },
+        { s: "Cộng đồng", q: "Theo Alma Ata, có bao nhiêu nội dung chăm sóc sức khỏe ban đầu?", o: ["8 nội dung", "10 nội dung", "12 nội dung", "14 nội dung"], c: 0 },
+        { s: "Cộng đồng", q: "BCG là vaccine phòng bệnh gì?", o: ["Bại liệt", "Lao", "Ho gà", "Uốn ván"], c: 1 },
+        { s: "Cộng đồng", q: "Đối tượng ưu tiên số 1 trong CSSK cộng đồng là?", o: ["Người giàu", "Trẻ em và bà mẹ", "Nam giới trẻ tuổi", "Người đi làm"], c: 1 },
+        { s: "Cộng đồng", q: "Đơn vị cơ bản của điều dưỡng cộng đồng là?", o: ["Cá nhân", "Gia đình", "Xí nghiệp", "Trường học"], c: 1 },
+        { s: "Cộng đồng", q: "Chẩn đoán cộng đồng khác chẩn đoán lâm sàng ở điểm nào?", o: ["Dựa trên số đông", "Dựa trên 1 người", "Dựa trên máy móc", "Không khác gì"], c: 0 },
+        { s: "Cộng đồng", q: "Giáo dục sức khỏe nhằm mục đích gì?", o: ["Bán thuốc", "Thay đổi hành vi có hại thành có lợi", "Dọa dẫm bệnh nhân", "Thu tiền phí"], c: 1 },
+        { s: "Cộng đồng", q: "Kỹ năng truyền thông quan trọng nhất là?", o: ["Nói thật to", "Lắng nghe và thấu hiểu", "Viết chữ đẹp", "Dùng từ chuyên môn"], c: 1 },
+        { s: "Cộng đồng", q: "Nguồn nước sạch là yếu tố thuộc cấp dự phòng nào?", o: ["Cấp 1", "Cấp 2", "Cấp 3", "Đặc biệt"], c: 0 },
+        { s: "Cộng đồng", q: "Mục tiêu của Dự phòng cấp 3 là?", o: ["Ngăn ngừa bệnh", "Phát hiện sớm", "Phục hồi chức năng, giảm tàn phế", "Tiêm vaccine"], c: 2 },
+        { s: "Cộng đồng", q: "Tại Việt Nam, tiêm vaccine BCG tốt nhất vào lúc nào?", o: ["Lúc 1 tuổi", "Tháng thứ 2", "Trong vòng 1 tháng sau sinh", "Lúc 6 tuổi"], c: 2 },
+        { s: "Cộng đồng", q: "Dịch tễ học là môn khoa học nghiên cứu về?", o: ["Cấu tạo vi khuẩn", "Sự phân bố và các yếu tố quyết định bệnh tật", "Cách bào chế thuốc", "Luật pháp"], c: 1 },
+        { s: "Cộng đồng", q: "Bệnh truyền nhiễm lây qua đường tiêu hóa thường gặp nhất?", o: ["Sởi", "Tiêu chảy/Tả", "Cúm", "Viêm phổi"], c: 1 },
+        { s: "Cộng đồng", q: "Chỉ số IMR trong y tế cộng đồng là gì?", o: ["Tỷ lệ tử vong mẹ", "Tỷ lệ tử vong trẻ dưới 1 tuổi", "Tỷ lệ sinh", "Tỷ lệ mắc bệnh"], c: 1 },
+        { s: "Cộng đồng", q: "Vai trò của cộng đồng trong CSSK là gì?", o: ["Đứng ngoài xem", "Chủ động tham gia", "Chỉ đóng tiền", "Phụ thuộc y bác sĩ"], c: 1 }
+    ];
+
+    // PHẦN 3: LOGIC XỬ LÝ
+    let currentQuiz = [];
+    let userAns = [];
+    let curIdx = 0;
+    let timer;
+    let timeLeft = 1800;
+
+    function nav(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active-section'));
+        document.getElementById(id).classList.add('active-section');
+        document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+        document.getElementById('btn-'+id)?.classList.add('active');
+        if(id === 'bank') renderBank();
+        if(id !== 'quiz') clearInterval(timer);
+    }
+
+    function startQuiz() {
+        currentQuiz = [...data].sort(() => 0.5 - Math.random()).slice(0, 25);
+        userAns = new Array(25).fill(null);
+        curIdx = 0;
+        timeLeft = 1800;
+        document.getElementById('quiz-start').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'none';
+        document.getElementById('quiz-content').style.display = 'block';
+        renderQ();
+        startTimer();
+    }
+
+    function startTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => {
+            timeLeft--;
+            let m = Math.floor(timeLeft/60);
+            let s = timeLeft%60;
+            document.getElementById('timer').innerText = `${m}:${s<10?'0'+s:s}`;
+            if(timeLeft<=0) finishQuiz();
+        }, 1000);
+    }
+
+    function renderQ() {
+        const q = currentQuiz[curIdx];
+        document.getElementById('q-number').innerText = curIdx + 1;
+        let html = `<h4><span class="subject-tag">${q.s}</span> ${q.q}</h4>`;
+        q.o.forEach((opt, i) => {
+            html += `<button class="opt-btn ${userAns[curIdx]===i?'selected':''}" onclick="pick(${i})">${String.fromCharCode(65+i)}. ${opt}</button>`;
+        });
+        document.getElementById('q-container').innerHTML = html;
+        document.getElementById('prev-btn').style.visibility = curIdx===0?'hidden':'visible';
+        document.getElementById('next-btn').style.display = curIdx===24?'none':'block';
+        document.getElementById('submit-btn').style.display = curIdx===24?'block':'none';
+    }
+
+    function pick(i) { userAns[curIdx] = i; renderQ(); }
+    function changeQ(dir) { curIdx += dir; renderQ(); }
+
+    function finishQuiz() {
+        clearInterval(timer);
+        let score = 0;
+        currentQuiz.forEach((q, i) => { if(userAns[i] === q.c) score++; });
+        document.getElementById('quiz-content').style.display = 'none';
+        document.getElementById('quiz-result').style.display = 'block';
+        let final = (score/25*10).toFixed(1);
+        document.getElementById('score-display').innerText = `Kết quả: ${final}/10 điểm (${score}/25 câu)`;
+        
+        let adv = "";
+        if(final >= 8) adv = "Tuyệt vời Lê Chí Thanh! Bạn nắm kiến thức cực kỳ tốt. Hãy duy trì phong độ này nhé!";
+        else if(final >= 5) adv = "Khá tốt. Bạn cần đọc lại các câu sai trong Kho Câu Hỏi để đạt điểm tối đa.";
+        else adv = "Đừng nản lòng! Hãy ôn lại lý thuyết và thử sức lần nữa. Bạn sẽ làm được!";
+        document.getElementById('advice-display').innerText = adv;
+    }
+
+    function renderBank() {
+        let html = "";
+        data.forEach((q, i) => {
+            html += `<div class="bank-item">
+                <strong>Câu ${i+1}: [${q.s}]</strong> ${q.q}
+                <div class="ans-text">✓ Đáp án: ${q.o[q.c]}</div>
+            </div>`;
+        });
+        document.getElementById('bank-list').innerHTML = html;
+    }
+</script>
+</body>
+</html>
